@@ -25,8 +25,8 @@ export function createDeps(): Deps {
         )) as { current?: { precipitation?: number } };
         const mm = d.current?.precipitation;
         if (typeof mm === 'number') value = { mm, source: 'live' };
-      } catch {
-        /* keep fallback */
+            } catch (e) {
+        console.warn('Weather failed:', String(e));
       }
       cached = { at: Date.now(), value };
       return value;
