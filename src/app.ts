@@ -123,7 +123,7 @@ export function createApp(deps: Deps): { app: Express; tick: () => Promise<void>
     if (explained.size > 200) explained.clear();
     const value =
       explained.get(key) ??
-      narrate(decisionFacts(state, entry), 'Explain this decision in 2 plain sentences');
+      narrate(decisionFacts(state, entry), 'Explain this decision in 2 plain sentences (ids starting with v are vehicles, o are orders');
     explained.set(key, value);
     res.json(await value);
   });
