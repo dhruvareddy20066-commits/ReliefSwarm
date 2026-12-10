@@ -3,6 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+ARG VITE_CARTO_API_KEY
 RUN npm run build
 
 FROM node:22-slim
